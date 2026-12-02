@@ -9,7 +9,6 @@
 
 @property (copy, nonatomic) NSString *lastAppId;
 @property (copy, nonatomic) NSString *lastAppVersion;
-@property (copy, nonatomic) NSString *lastSecretKey;
 @property (strong, nonatomic) NSString *lastServerUrl;
 
 @property (copy, nonatomic) NSString *wrapperName;
@@ -177,7 +176,6 @@ NSString * const kPersistenceKeyProfileId          = @"profileId";
 {
     self.lastAppId      = appId;
     self.lastAppVersion = appVersion;
-    self.lastSecretKey   = secretKey;
     self.lastServerUrl   = serverUrl;
 
     [_bcClient initialize:serverUrl
@@ -197,7 +195,6 @@ NSString * const kPersistenceKeyProfileId          = @"profileId";
 {
     self.lastAppId      = appId;
     self.lastAppVersion = appVersion;
-    self.lastSecretKey   = secretKey;
     self.lastServerUrl   = serverUrl;
 
     [_bcClient initialize:serverUrl
@@ -219,7 +216,6 @@ NSString * const kPersistenceKeyProfileId          = @"profileId";
 {
     self.lastAppId      = appId;
     self.lastAppVersion = appVersion;
-    self.lastSecretKey   = secretKey;
     self.lastServerUrl   = serverUrl;
 
     [_bcClient initialize:serverUrl
@@ -239,7 +235,6 @@ NSString * const kPersistenceKeyProfileId          = @"profileId";
 {
     self.lastAppId       = defaultAppId;
     self.lastAppVersion  = appVersion;
-    self.lastSecretKey   = [secretMap objectForKey:defaultAppId];
     self.lastServerUrl   = serverUrl;
 
     [_bcClient initializeWithApps:serverUrl
@@ -1228,21 +1223,6 @@ errorCompletionBlock:(BCErrorCompletionBlock)errorCompletionBlock
 	// return true if both are set
 	return (nil != anonymousId && nil != profileId);
 }
-
-/*
-- (void)reauthenticateWithSuccess:(BrainCloudWrapperSuccessfulCompletion)success failure:(BrainCloudWrapperFailedCompletion)failure {
-    [self initializeWithURL:self.lastURL
-                companyName:nil
-                  secretKey:self.lastSecretKey
-                     gameID:self.lastGameID
-                   appName:nil
-                gameVersion:self.lastAppVersion];
-    
-    if ([self.storedAuthenticationType isEqualToString:kAuthenticationAnonymous])
-        [self authenticateAnonymousWithSuccess:success failure:failure];
-    
-}
- */
 
 #pragma mark - Updates
 
