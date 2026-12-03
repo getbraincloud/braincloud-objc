@@ -66,7 +66,8 @@ It is recommended to use the wrapper by default.
 
 ## How do I initialize brainCloud?
 
-On iOS and macOS, run the brainCloud setup tool from your app's project directory after installing the pod:
+To configure an app for iOS, macOS, tvOS, visionOS, or watchOS, run the brainCloud setup
+tool on your Mac from the app's project directory after installing the pod:
 
 ```sh
 Pods/BrainCloud/tools/setup/mac/braincloud_setup .
@@ -88,11 +89,6 @@ if (![wrapper initialize]) {
 The wrapper looks for `braincloud.cfg` in the main bundle, then the working directory, and
 then beside the executable. For a macOS command-line target, compile the tuning source into the
 executable and place the config in the working directory or beside that executable.
-
-Config-based initialization is currently supported on iOS and macOS. On tvOS, visionOS, and
-watchOS, continue to use the explicit `initialize:secretKey:appId:appVersion:companyName:appName:`
-initializer. Its app ID and secret are available in the brainCloud dashboard under
-**Design → Core App Info → Application IDs**.
 
 Leave the optional wrapper name empty when upgrading a live app unless you intend to change
 the prefix used for saved anonymous and profile IDs. Use distinct wrapper names when multiple

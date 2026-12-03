@@ -219,7 +219,7 @@ NSString * const kPersistenceKeyProfileId          = @"profileId";
         appName:bundle.bundleIdentifier ?: @"brainCloud"];
     return YES;
 #else
-    NSLog(@"brainCloud config initialization is not supported on this platform.");
+    NSLog(@"brainCloud config initialization is unavailable in this SDK build.");
     return NO;
 #endif
 }

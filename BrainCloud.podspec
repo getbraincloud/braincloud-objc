@@ -59,10 +59,9 @@ Pod::Spec.new do |s|
     'GCC_PREPROCESSOR_DEFINITIONS' => '$(inherited) BC_OBJC_NATIVE_CONFIG=1',
     'HEADER_SEARCH_PATHS' => '$(inherited) "$(PODS_TARGET_SRCROOT)/Lib/include"'
   }
-  s.ios.vendored_frameworks = 'Lib/BrainCloudNative.xcframework'
-  s.osx.vendored_frameworks = 'Lib/BrainCloudNative.xcframework'
-  s.ios.pod_target_xcconfig = native_config
-  s.osx.pod_target_xcconfig = native_config
+  s.vendored_frameworks = 'Lib/BrainCloudNative.xcframework'
+  s.pod_target_xcconfig = native_config
+  s.frameworks = 'Security'
 
   #s.libraries                = 'c++', 'z' # BrainCloudCpp.podspec already link these libraries
 

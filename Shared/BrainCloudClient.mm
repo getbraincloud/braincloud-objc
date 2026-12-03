@@ -322,7 +322,7 @@ const NSString* BC_SERVER_URL = @"https://api.braincloudservers.com/dispatcherv2
     [self initializeTimer];
     return YES;
 #else
-    NSLog(@"brainCloud config initialization is not supported on this platform.");
+    NSLog(@"brainCloud config initialization is unavailable in this SDK build.");
     return NO;
 #endif
 }

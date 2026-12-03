@@ -881,6 +881,9 @@
 		4C115EED30C15554008D454D /* braincloud.cfg in Resources */ = {isa = PBXBuildFile; fileRef = 4C115EE730C15554008D454D /* braincloud.cfg */; };
 		4C115EEE30C15554008D454D /* braincloud_tuning.c in Sources */ = {isa = PBXBuildFile; fileRef = 4C115EE830C15554008D454D /* braincloud_tuning.c */; };
 		4C115EEF30C15554008D454D /* BrainCloudNative.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C115EEB30C156B0008D454D /* BrainCloudNative.xcframework */; };
+		4C115EF030C15554008D454D /* BrainCloudNative.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C115EEB30C156B0008D454D /* BrainCloudNative.xcframework */; };
+		4C115EF130C15554008D454D /* BrainCloudNative.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C115EEB30C156B0008D454D /* BrainCloudNative.xcframework */; };
+		4C115EF230C15554008D454D /* BrainCloudNative.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C115EEB30C156B0008D454D /* BrainCloudNative.xcframework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1135,6 +1138,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4C115EF130C15554008D454D /* BrainCloudNative.xcframework in Frameworks */,
 				029A8F8C2FD21EA9002C9709 /* libz.tbd in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1151,6 +1155,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4C115EF030C15554008D454D /* BrainCloudNative.xcframework in Frameworks */,
 				029A8F8B2FD21EA9002C9709 /* libz.tbd in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1201,6 +1206,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4C115EF230C15554008D454D /* BrainCloudNative.xcframework in Frameworks */,
 				029A8F8D2FD21EA9002C9709 /* libz.tbd in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -3092,6 +3098,14 @@
 		02490E492FD06FDC00ACAC52 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"BC_OBJC_NATIVE_CONFIG=1",
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Lib/include",
+				);
 				CODE_SIGN_IDENTITY = "";
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -3117,6 +3131,14 @@
 		02490E4A2FD06FDC00ACAC52 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"BC_OBJC_NATIVE_CONFIG=1",
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Lib/include",
+				);
 				CODE_SIGN_IDENTITY = "";
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -3308,6 +3330,14 @@
 		D84596F61C6D06D0003DA016 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"BC_OBJC_NATIVE_CONFIG=1",
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Lib/include",
+				);
 				CODE_SIGN_IDENTITY = "";
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -3332,6 +3362,14 @@
 		D84596F71C6D06D0003DA016 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"BC_OBJC_NATIVE_CONFIG=1",
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Lib/include",
+				);
 				CODE_SIGN_IDENTITY = "";
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -3595,6 +3633,14 @@
 		DF22312A1CE39E09003A7D8D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"BC_OBJC_NATIVE_CONFIG=1",
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Lib/include",
+				);
 				CODE_SIGN_IDENTITY = "";
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -3622,6 +3668,14 @@
 		DF22312B1CE39E09003A7D8D /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"BC_OBJC_NATIVE_CONFIG=1",
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Lib/include",
+				);
 				CODE_SIGN_IDENTITY = "";
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
