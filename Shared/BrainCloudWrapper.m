@@ -166,6 +166,34 @@ NSString * const kPersistenceKeyProfileId          = @"profileId";
 
 #pragma mark - C++ Initialization
 
+- (BOOL)initialize
+{
+    NSBundle *bundle = [NSBundle mainBundle];
+    NSURL *configURL = [bundle URLForResource:@"braincloud" withExtension:@"cfg"];
+    if (configURL == nil && NSClassFromString(@"XCTestCase") != Nil)
+    {
+        for (NSBundle *testBundle in [NSBundle allBundles])
+        {
+            if ([testBundle.bundleURL.pathExtension isEqualToString:@"xctest"])
+            {
+                configURL = [testBundle URLForResource:@"braincloud" withExtension:@"cfg"];
+                if (configURL != nil)
+                {
+                    break;
+                }
+            }
+        }
+    }
+    if (configURL == nil || ![_bcClient initializeWithConfigURL:configURL])
+    {
+        return NO;
+    }
+
+    self.helper = [[BrainCloudSaveDataHelper alloc]
+        initWithCompanyName:@"brainCloud"
+        appName:bundle.bundleIdentifier ?: @"brainCloud"];
+    return YES;
+}
 
 - (void)initialize:(NSString *)serverUrl
          secretKey:(NSString *)secretKey

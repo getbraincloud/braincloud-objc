@@ -6,6 +6,7 @@
 //  Copyright © 2023 BitHeads Inc. All rights reserved.
 //
 
+#import <TargetConditionals.h>
 #import "TestFixtureBase.h"
 
 @interface TestGroupFile : TestFixtureBase
@@ -32,6 +33,14 @@ static FileUploadProgress *fileProgress;
     [super setUp];
     [TestFixtureBase loadIds];
     BrainCloudClient* bc = [wrapper getBCClient];
+#if TARGET_OS_IOS
+    BOOL initialized = [wrapper initialize];
+    XCTAssertTrue(initialized, @"The group-file client must load the iOS test config.");
+    if (!initialized)
+    {
+        return;
+    }
+#else
     NSDictionary* secretMap = @{
         [TestFixtureBase appId]      : [TestFixtureBase secret],
         [TestFixtureBase childAppId] : [TestFixtureBase childSecret],
@@ -40,6 +49,7 @@ static FileUploadProgress *fileProgress;
                     defaultAppId:[TestFixtureBase appId]
                        secretMap:secretMap
                       appVersion:[TestFixtureBase bcversion]];
+#endif
     [bc enableLogging:TRUE];
 
     // authenticate

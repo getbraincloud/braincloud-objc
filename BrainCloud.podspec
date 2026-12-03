@@ -11,7 +11,7 @@ Pod::Spec.new do |s|
 
   s.name     = "BrainCloud"
 
-  s.version  = "6.1.0"
+  s.version  = "6.1.1"
 
   s.summary  = "The Objective-C/Swift client library for brainCloud."
   s.homepage = "http://getbraincloud.com/"
@@ -53,9 +53,20 @@ Pod::Spec.new do |s|
   
   # ――― Project Linking ―――――――――――――――――――――――――――――――――――――――――――――――――――――――――― #
 
+  s.preserve_paths = 'Lib/include/braincloud/BrainCloudNative.h', 'tools/setup/mac/braincloud_setup'
+
+  native_config = {
+    'GCC_PREPROCESSOR_DEFINITIONS' => '$(inherited) BC_OBJC_NATIVE_CONFIG=1',
+    'HEADER_SEARCH_PATHS' => '$(inherited) "$(PODS_TARGET_SRCROOT)/Lib/include"'
+  }
+  s.ios.vendored_frameworks = 'Lib/BrainCloudNative.xcframework'
+  s.osx.vendored_frameworks = 'Lib/BrainCloudNative.xcframework'
+  s.ios.pod_target_xcconfig = native_config
+  s.osx.pod_target_xcconfig = native_config
+
   #s.libraries                = 'c++', 'z' # BrainCloudCpp.podspec already link these libraries
 
   # ――― Project Settings ――――――――――――――――――――――――――――――――――――――――――――――――――――――――― #
-  s.dependency 'BrainCloudCpp', '6.1.0'
+  s.dependency 'BrainCloudCpp', '6.1.1'
 
 end

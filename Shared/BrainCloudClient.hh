@@ -176,6 +176,14 @@ typedef NS_ENUM(NSUInteger, BCBrainCloudUpdateType)
 - (void)enableLogging:(bool)shouldEnable;
 
 /**
+ * Initializes the BrainCloudClient with a secure configuration and the app's compiled tuning.
+ *
+ * @param configURL The file URL for braincloud.cfg.
+ * @return YES if the config was loaded and the client initialized, or NO if initialization failed.
+ */
+- (BOOL)initializeWithConfigURL:(NSURL *)configURL;
+
+/**
  * Returns whether the client is initialized.
  * @return True if initialized, false otherwise.
  */

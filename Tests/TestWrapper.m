@@ -6,6 +6,7 @@
 //  Copyright (c) 2015 bitHeads. All rights reserved.
 //
 
+#import <TargetConditionals.h>
 #import "TestFixtureBase.h"
 #import "BCServiceOperation.hh"
 #import "BCServiceName.hh"
@@ -28,7 +29,9 @@
 
 - (void)testAuthenticateAnonymous
 {
+#if !TARGET_OS_IOS
     [m_bcWrapper initialize:m_serverUrl secretKey:m_secret appId:m_appId appVersion:m_version companyName:@"wrapper" appName:@"unittest"];
+#endif
     
     [m_bcWrapper authenticateAnonymous:successBlock
                   errorCompletionBlock:failureBlock
@@ -58,7 +61,9 @@
 
 - (void)testAuthenticateUniversal
 {
+#if !TARGET_OS_IOS
     [m_bcWrapper initialize:m_serverUrl secretKey:m_secret appId:m_appId appVersion:m_version companyName:@"wrapper" appName:@"unittest"];
+#endif
     
     [m_bcWrapper authenticateUniversal:[TestFixtureBase getUser:@"UserA"].m_id
                                                   password:[TestFixtureBase getUser:@"UserA"].m_password
@@ -83,7 +88,9 @@
 
 - (void)testSwitchAnonToUniversal
 {
+#if !TARGET_OS_IOS
     [m_bcWrapper initialize:m_serverUrl secretKey:m_secret appId:m_appId appVersion:m_version companyName:@"wrapper" appName:@"unittest"];
+#endif
     
     [m_bcWrapper authenticateUniversal:[TestFixtureBase getUser:@"UserA"].m_id
                                                   password:[TestFixtureBase getUser:@"UserA"].m_password
@@ -108,7 +115,9 @@
 
 - (void)testSwitchUniversalToEmail
 {
+#if !TARGET_OS_IOS
     [m_bcWrapper initialize:m_serverUrl secretKey:m_secret appId:m_appId appVersion:m_version companyName:@"wrapper" appName:@"unittest"];
+#endif
     
     [m_bcWrapper authenticateUniversal:[TestFixtureBase getUser:@"UserA"].m_id password:[TestFixtureBase getUser:@"UserA"].m_password forceCreate:true completionBlock:successBlock errorCompletionBlock:failureBlock cbObject:nil];
     
@@ -128,7 +137,9 @@
 
 - (void)testSwitchNoAuth
 {
+#if !TARGET_OS_IOS
     [m_bcWrapper initialize:m_serverUrl secretKey:m_secret appId:m_appId appVersion:m_version companyName:@"wrapper" appName:@"unittest"];
+#endif
     
     
     [m_bcWrapper smartSwitchAuthenticateEmailPassword:[TestFixtureBase getUser:@"UserA"].m_email
@@ -267,7 +278,9 @@
 
 - (void)testReconnect
 {
+#if !TARGET_OS_IOS
     [m_bcWrapper initialize:m_serverUrl secretKey:m_secret appId:m_appId appVersion:m_version companyName:@"wrapper" appName:@"unittest"];
+#endif
 
     [m_bcWrapper authenticateUniversal:[TestFixtureBase getUser:@"UserA"].m_id
                                                   password:[TestFixtureBase getUser:@"UserA"].m_password
@@ -287,7 +300,9 @@
 
 - (void)testReconnectMissingProfile
 {
+#if !TARGET_OS_IOS
     [m_bcWrapper initialize:m_serverUrl secretKey:m_secret appId:m_appId appVersion:m_version companyName:@"wrapper" appName:@"unittest"];
+#endif
 
     [m_bcWrapper authenticateUniversal:[TestFixtureBase getUser:@"UserA"].m_id
                                                   password:[TestFixtureBase getUser:@"UserA"].m_password
@@ -307,7 +322,9 @@
 
 - (void)testLogoutRememberUser
 {
+#if !TARGET_OS_IOS
     [m_bcWrapper initialize:m_serverUrl secretKey:m_secret appId:m_appId appVersion:m_version companyName:@"wrapper" appName:@"unittest"];
+#endif
 
     [m_bcWrapper authenticateUniversal:[TestFixtureBase getUser:@"UserA"].m_id
                                                   password:[TestFixtureBase getUser:@"UserA"].m_password
@@ -331,7 +348,9 @@
 
 - (void)testLogoutForgetUser
 {
+#if !TARGET_OS_IOS
     [m_bcWrapper initialize:m_serverUrl secretKey:m_secret appId:m_appId appVersion:m_version companyName:@"wrapper" appName:@"unittest"];
+#endif
 
     [m_bcWrapper authenticateUniversal:[TestFixtureBase getUser:@"UserA"].m_id
                                                   password:[TestFixtureBase getUser:@"UserA"].m_password

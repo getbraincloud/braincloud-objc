@@ -875,6 +875,9 @@
 		DFF5CCE51C935A05002E62F8 /* ids.txt in Resources */ = {isa = PBXBuildFile; fileRef = DFF5CCE31C935A00002E62F8 /* ids.txt */; };
 		DFF5CCE61C935A06002E62F8 /* ids.txt in Resources */ = {isa = PBXBuildFile; fileRef = DFF5CCE31C935A00002E62F8 /* ids.txt */; };
 		DFF5CCE71C935A07002E62F8 /* ids.txt in Resources */ = {isa = PBXBuildFile; fileRef = DFF5CCE31C935A00002E62F8 /* ids.txt */; };
+		4C115EE930C15554008D454D /* braincloud.cfg in Resources */ = {isa = PBXBuildFile; fileRef = 4C115EE730C15554008D454D /* braincloud.cfg */; };
+		4C115EEA30C15554008D454D /* braincloud_tuning.c in Sources */ = {isa = PBXBuildFile; fileRef = 4C115EE830C15554008D454D /* braincloud_tuning.c */; };
+		4C115EEC30C156B0008D454D /* BrainCloudNative.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C115EEB30C156B0008D454D /* BrainCloudNative.xcframework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1119,6 +1122,9 @@
 		DFF5CC6B1C9356A1002E62F8 /* TestUser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = TestUser.h; path = Tests/TestUser.h; sourceTree = "<group>"; };
 		DFF5CC6C1C9356A1002E62F8 /* TestUser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = TestUser.m; path = Tests/TestUser.m; sourceTree = "<group>"; };
 		DFF5CCE31C935A00002E62F8 /* ids.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = ids.txt; path = Tests/ids.txt; sourceTree = "<group>"; };
+		4C115EE730C15554008D454D /* braincloud.cfg */ = {isa = PBXFileReference; lastKnownFileType = text; name = braincloud.cfg; path = Tests/braincloud.cfg; sourceTree = "<group>"; };
+		4C115EE830C15554008D454D /* braincloud_tuning.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = braincloud_tuning.c; path = Tests/braincloud_tuning.c; sourceTree = "<group>"; };
+		4C115EEB30C156B0008D454D /* BrainCloudNative.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = BrainCloudNative.xcframework; path = Lib/BrainCloudNative.xcframework; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1158,6 +1164,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4C115EEC30C156B0008D454D /* BrainCloudNative.xcframework in Frameworks */,
 				D84598511C6D2761003DA016 /* libz.tbd in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1675,6 +1682,9 @@
 		DFF5CC4D1C93568A002E62F8 /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				4C115EE730C15554008D454D /* braincloud.cfg */,
+				4C115EE830C15554008D454D /* braincloud_tuning.c */,
+				4C115EEB30C156B0008D454D /* BrainCloudNative.xcframework */,
 				DFF5CC551C9356A1002E62F8 /* TestFixtureBase.h */,
 				DFF5CC6B1C9356A1002E62F8 /* TestUser.h */,
 				85C05CBF2162BEAA0003E92B /* TestAppStore.m */,
@@ -2410,6 +2420,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4C115EE930C15554008D454D /* braincloud.cfg in Resources */,
 				DFF5CCE51C935A05002E62F8 /* ids.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -2753,6 +2764,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4C115EEA30C15554008D454D /* braincloud_tuning.c in Sources */,
 				851D8CFB24A551ED00DCF6D3 /* TestCustomEntity.m in Sources */,
 				85C05C7B2162AA510003E92B /* TestPresence.m in Sources */,
 				DFF5CC981C9356BC002E62F8 /* TestEntity.m in Sources */,
@@ -3374,6 +3386,15 @@
 		D84597121C6D06E3003DA016 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				"GCC_PREPROCESSOR_DEFINITIONS[arch=*]" = (
+					"BC_OBJC_NATIVE_CONFIG=1",
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				"HEADER_SEARCH_PATHS[arch=*]" = (
+					"$(SRCROOT)/Lib/include",
+					"$(inherited)",
+				);
 				CODE_SIGN_IDENTITY = "";
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -3396,6 +3417,14 @@
 		D84597131C6D06E3003DA016 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				"GCC_PREPROCESSOR_DEFINITIONS[arch=*]" = (
+					"BC_OBJC_NATIVE_CONFIG=1",
+					"$(inherited)",
+				);
+				"HEADER_SEARCH_PATHS[arch=*]" = (
+					"$(SRCROOT)/Lib/include",
+					"$(inherited)",
+				);
 				CODE_SIGN_IDENTITY = "";
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;

@@ -15,6 +15,7 @@ def shared_pods
     else
         pod 'BrainCloudCpp', :path => ENV['CPPSOURCE'] 
         pod 'BrainCloudJsonCpp', :path => ENV['JSONSOURCE'] 
+        pod 'BrainCloudSocketRocket', :podspec => File.join(ENV['CPPSOURCE'], 'BrainCloudSocketRocket.podspec') unless current_target_definition.platform.name == :watchos
   end
 end
 

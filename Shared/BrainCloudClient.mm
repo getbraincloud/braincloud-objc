@@ -11,6 +11,35 @@
 #include "TargetConditionals.h"
 #include "braincloud/BrainCloudClient.h"
 
+#if defined(BC_OBJC_NATIVE_CONFIG) && BC_OBJC_NATIVE_CONFIG
+#include "braincloud/BrainCloudNative.h"
+#include "braincloud/IAppProfile.h"
+#include "braincloud/internal/NativeTuning.h"
+#include "braincloud/internal/SecureMemory.h"
+
+namespace
+{
+    class ObjCNativeAppProfile final : public BrainCloud::IAppProfile
+    {
+    public:
+        ObjCNativeAppProfile(const std::shared_ptr<braincloud::NativeConfig> &config,
+                             const std::string &appId)
+            : m_config(config), m_appId(appId)
+        {
+        }
+
+        bool sign(const uint8_t *payload, size_t length, char *signatureOut) const override
+        {
+            return m_config->Sign(m_appId.c_str(), payload, length, signatureOut);
+        }
+
+    private:
+        std::shared_ptr<braincloud::NativeConfig> m_config;
+        std::string m_appId;
+    };
+}
+#endif
+
 class ObjCEventCallback : public BrainCloud::IEventCallback
 {
   public:
@@ -244,6 +273,53 @@ const NSString* BC_SERVER_URL = @"https://api.braincloudservers.com/dispatcherv2
                                                 userInfo:nil
                                                  repeats:TRUE];
     }
+}
+
+- (BOOL)initializeWithConfigURL:(NSURL *)configURL
+{
+#if defined(BC_OBJC_NATIVE_CONFIG) && BC_OBJC_NATIVE_CONFIG
+    if (!configURL.isFileURL)
+    {
+        return NO;
+    }
+
+    auto config = std::make_shared<braincloud::NativeConfig>();
+    std::vector<uint8_t> tuning;
+    if (!BrainCloud::readTuning(tuning))
+    {
+        return NO;
+    }
+
+    const bool resolved = config->Resolve(configURL.fileSystemRepresentation,
+                                          tuning.data(), tuning.size());
+    BrainCloud::secureWipe(tuning);
+    if (!resolved || !*config->GetAppId() || !*config->GetServerUrl() ||
+        !*config->GetAppVersion())
+    {
+        return NO;
+    }
+
+    const std::string appId = config->GetAppId();
+    std::map<std::string, std::shared_ptr<BrainCloud::IAppProfile>> profiles;
+    profiles.emplace(appId, std::make_shared<ObjCNativeAppProfile>(config, appId));
+    for (size_t i = 0; i < config->GetChildAppCount(); ++i)
+    {
+        const std::string childId = config->GetChildAppId(i);
+        profiles.emplace(childId, std::make_shared<ObjCNativeAppProfile>(config, childId));
+    }
+
+    _client->initializeWithApps(config->GetServerUrl(), appId.c_str(),
+                                profiles, config->GetAppVersion());
+    if (!_client->isInitialized())
+    {
+        return NO;
+    }
+
+    [self initializeTimer];
+    return YES;
+#else
+    return NO;
+#endif
 }
 
 - (void)initialize:(NSString *)serverURL
