@@ -33,9 +33,9 @@ static FileUploadProgress *fileProgress;
     [super setUp];
     [TestFixtureBase loadIds];
     BrainCloudClient* bc = [wrapper getBCClient];
-#if TARGET_OS_IOS
+#if TARGET_OS_IOS || TARGET_OS_OSX
     BOOL initialized = [wrapper initialize];
-    XCTAssertTrue(initialized, @"The group-file client must load the iOS test config.");
+    XCTAssertTrue(initialized, @"The group-file client must load the secure test config.");
     if (!initialized)
     {
         return;

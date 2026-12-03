@@ -29,7 +29,7 @@
 
 - (void)testAuthenticateAnonymous
 {
-#if !TARGET_OS_IOS
+#if !TARGET_OS_IOS && !TARGET_OS_OSX
     [m_bcWrapper initialize:m_serverUrl secretKey:m_secret appId:m_appId appVersion:m_version companyName:@"wrapper" appName:@"unittest"];
 #endif
     
@@ -61,7 +61,7 @@
 
 - (void)testAuthenticateUniversal
 {
-#if !TARGET_OS_IOS
+#if !TARGET_OS_IOS && !TARGET_OS_OSX
     [m_bcWrapper initialize:m_serverUrl secretKey:m_secret appId:m_appId appVersion:m_version companyName:@"wrapper" appName:@"unittest"];
 #endif
     
@@ -88,7 +88,7 @@
 
 - (void)testSwitchAnonToUniversal
 {
-#if !TARGET_OS_IOS
+#if !TARGET_OS_IOS && !TARGET_OS_OSX
     [m_bcWrapper initialize:m_serverUrl secretKey:m_secret appId:m_appId appVersion:m_version companyName:@"wrapper" appName:@"unittest"];
 #endif
     
@@ -115,7 +115,7 @@
 
 - (void)testSwitchUniversalToEmail
 {
-#if !TARGET_OS_IOS
+#if !TARGET_OS_IOS && !TARGET_OS_OSX
     [m_bcWrapper initialize:m_serverUrl secretKey:m_secret appId:m_appId appVersion:m_version companyName:@"wrapper" appName:@"unittest"];
 #endif
     
@@ -137,7 +137,7 @@
 
 - (void)testSwitchNoAuth
 {
-#if !TARGET_OS_IOS
+#if !TARGET_OS_IOS && !TARGET_OS_OSX
     [m_bcWrapper initialize:m_serverUrl secretKey:m_secret appId:m_appId appVersion:m_version companyName:@"wrapper" appName:@"unittest"];
 #endif
     
@@ -278,7 +278,7 @@
 
 - (void)testReconnect
 {
-#if !TARGET_OS_IOS
+#if !TARGET_OS_IOS && !TARGET_OS_OSX
     [m_bcWrapper initialize:m_serverUrl secretKey:m_secret appId:m_appId appVersion:m_version companyName:@"wrapper" appName:@"unittest"];
 #endif
 
@@ -300,7 +300,7 @@
 
 - (void)testReconnectMissingProfile
 {
-#if !TARGET_OS_IOS
+#if !TARGET_OS_IOS && !TARGET_OS_OSX
     [m_bcWrapper initialize:m_serverUrl secretKey:m_secret appId:m_appId appVersion:m_version companyName:@"wrapper" appName:@"unittest"];
 #endif
 
@@ -322,7 +322,7 @@
 
 - (void)testLogoutRememberUser
 {
-#if !TARGET_OS_IOS
+#if !TARGET_OS_IOS && !TARGET_OS_OSX
     [m_bcWrapper initialize:m_serverUrl secretKey:m_secret appId:m_appId appVersion:m_version companyName:@"wrapper" appName:@"unittest"];
 #endif
 
@@ -348,7 +348,7 @@
 
 - (void)testLogoutForgetUser
 {
-#if !TARGET_OS_IOS
+#if !TARGET_OS_IOS && !TARGET_OS_OSX
     [m_bcWrapper initialize:m_serverUrl secretKey:m_secret appId:m_appId appVersion:m_version companyName:@"wrapper" appName:@"unittest"];
 #endif
 

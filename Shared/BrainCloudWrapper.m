@@ -168,8 +168,28 @@ NSString * const kPersistenceKeyProfileId          = @"profileId";
 
 - (BOOL)initialize
 {
+#if defined(BC_OBJC_NATIVE_CONFIG) && BC_OBJC_NATIVE_CONFIG
     NSBundle *bundle = [NSBundle mainBundle];
     NSURL *configURL = [bundle URLForResource:@"braincloud" withExtension:@"cfg"];
+    NSFileManager *fileManager = [NSFileManager defaultManager];
+    if (configURL == nil)
+    {
+        NSString *workingConfig = [fileManager.currentDirectoryPath
+            stringByAppendingPathComponent:@"braincloud.cfg"];
+        if ([fileManager fileExistsAtPath:workingConfig])
+        {
+            configURL = [NSURL fileURLWithPath:workingConfig];
+        }
+    }
+    if (configURL == nil && bundle.executableURL != nil)
+    {
+        NSURL *adjacentConfig = [bundle.executableURL.URLByDeletingLastPathComponent
+            URLByAppendingPathComponent:@"braincloud.cfg"];
+        if ([fileManager fileExistsAtPath:adjacentConfig.path])
+        {
+            configURL = adjacentConfig;
+        }
+    }
     if (configURL == nil && NSClassFromString(@"XCTestCase") != Nil)
     {
         for (NSBundle *testBundle in [NSBundle allBundles])
@@ -184,7 +204,12 @@ NSString * const kPersistenceKeyProfileId          = @"profileId";
             }
         }
     }
-    if (configURL == nil || ![_bcClient initializeWithConfigURL:configURL])
+    if (configURL == nil)
+    {
+        NSLog(@"brainCloud could not find braincloud.cfg. Run brainCloud setup.");
+        return NO;
+    }
+    if (![_bcClient initializeWithConfigURL:configURL])
     {
         return NO;
     }
@@ -193,6 +218,10 @@ NSString * const kPersistenceKeyProfileId          = @"profileId";
         initWithCompanyName:@"brainCloud"
         appName:bundle.bundleIdentifier ?: @"brainCloud"];
     return YES;
+#else
+    NSLog(@"brainCloud config initialization is not supported on this platform.");
+    return NO;
+#endif
 }
 
 - (void)initialize:(NSString *)serverUrl

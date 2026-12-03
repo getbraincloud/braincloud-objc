@@ -291,7 +291,7 @@ long createFile(const char * in_path, int64_t in_size)
     m_version = bcversion;
     m_peerName = peerName;
     m_client = [m_bcWrapper getBCClient];
-#if TARGET_OS_IOS
+#if TARGET_OS_IOS || TARGET_OS_OSX
     BOOL initialized = [m_bcWrapper initialize];
     XCTAssertTrue(initialized, @"The iOS test config and tuning must load.");
     if (!initialized)

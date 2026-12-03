@@ -280,6 +280,7 @@ const NSString* BC_SERVER_URL = @"https://api.braincloudservers.com/dispatcherv2
 #if defined(BC_OBJC_NATIVE_CONFIG) && BC_OBJC_NATIVE_CONFIG
     if (!configURL.isFileURL)
     {
+        NSLog(@"brainCloud needs a local braincloud.cfg file. Run brainCloud setup.");
         return NO;
     }
 
@@ -287,6 +288,7 @@ const NSString* BC_SERVER_URL = @"https://api.braincloudservers.com/dispatcherv2
     std::vector<uint8_t> tuning;
     if (!BrainCloud::readTuning(tuning))
     {
+        NSLog(@"brainCloud could not find the app's compiled tuning. Run brainCloud setup.");
         return NO;
     }
 
@@ -296,6 +298,7 @@ const NSString* BC_SERVER_URL = @"https://api.braincloudservers.com/dispatcherv2
     if (!resolved || !*config->GetAppId() || !*config->GetServerUrl() ||
         !*config->GetAppVersion())
     {
+        NSLog(@"brainCloud could not load braincloud.cfg with the app's tuning. Run brainCloud setup.");
         return NO;
     }
 
@@ -312,12 +315,14 @@ const NSString* BC_SERVER_URL = @"https://api.braincloudservers.com/dispatcherv2
                                 profiles, config->GetAppVersion());
     if (!_client->isInitialized())
     {
+        NSLog(@"brainCloud could not initialize with the app config. Run brainCloud setup.");
         return NO;
     }
 
     [self initializeTimer];
     return YES;
 #else
+    NSLog(@"brainCloud config initialization is not supported on this platform.");
     return NO;
 #endif
 }

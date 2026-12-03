@@ -23,7 +23,7 @@
 
 - (void)testAutoReconnect
 {
-#if !TARGET_OS_IOS
+#if !TARGET_OS_IOS && !TARGET_OS_OSX
     NSDictionary* secretMap = @{
         m_appId      : m_secret, 
         m_childAppId : m_childSecret,
@@ -34,9 +34,9 @@
     BrainCloudClient *userAClient;
     userAWrapper = [[BrainCloudWrapper alloc] init];
     userAClient = [userAWrapper getBCClient];
-#if TARGET_OS_IOS
+#if TARGET_OS_IOS || TARGET_OS_OSX
     BOOL initializedA = [userAWrapper initialize];
-    XCTAssertTrue(initializedA, @"User A must load the iOS test config.");
+    XCTAssertTrue(initializedA, @"User A must load the secure test config.");
     if (!initializedA)
     {
         return;
@@ -85,9 +85,9 @@
     BrainCloudClient *userBClient;
     userBWrapper = [[BrainCloudWrapper alloc] init];
     userBClient = [userBWrapper getBCClient];
-#if TARGET_OS_IOS
+#if TARGET_OS_IOS || TARGET_OS_OSX
     BOOL initializedB = [userBWrapper initialize];
-    XCTAssertTrue(initializedB, @"User B must load the iOS test config.");
+    XCTAssertTrue(initializedB, @"User B must load the secure test config.");
     if (!initializedB)
     {
         return;
