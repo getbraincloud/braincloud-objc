@@ -6,6 +6,7 @@
 //  Copyright (c) 2015 bitHeads. All rights reserved.
 //
 
+#import <TargetConditionals.h>
 #import "TestFixtureBase.h"
 
 @interface TestAuthentication : TestFixtureBase
@@ -22,21 +23,32 @@
 
 - (void)testAutoReconnect
 {
+#if !TARGET_OS_IOS && !TARGET_OS_OSX
     NSDictionary* secretMap = @{
         m_appId      : m_secret, 
         m_childAppId : m_childSecret,
     };
+#endif
     // Create User A Wrapper/Client, initialize, enable Auto-Reconnect
     BrainCloudWrapper *userAWrapper;
     BrainCloudClient *userAClient;
     userAWrapper = [[BrainCloudWrapper alloc] init];
     userAClient = [userAWrapper getBCClient];
+#if TARGET_OS_IOS || TARGET_OS_OSX
+    BOOL initializedA = [userAWrapper initialize];
+    XCTAssertTrue(initializedA, @"User A must load the secure test config.");
+    if (!initializedA)
+    {
+        return;
+    }
+#else
     [userAWrapper initializeWithApps:m_serverUrl
                         defaultAppId:m_appId
                            secretMap:secretMap
                           appVersion:m_version
 	                 companyName:@""
 	                     appName:@""];
+#endif
     
     [userAClient enableLogging:TRUE];
     [userAClient enableAutoReconnect:TRUE];   // comment or change to FALSE for "fail" test case
@@ -73,12 +85,21 @@
     BrainCloudClient *userBClient;
     userBWrapper = [[BrainCloudWrapper alloc] init];
     userBClient = [userBWrapper getBCClient];
+#if TARGET_OS_IOS || TARGET_OS_OSX
+    BOOL initializedB = [userBWrapper initialize];
+    XCTAssertTrue(initializedB, @"User B must load the secure test config.");
+    if (!initializedB)
+    {
+        return;
+    }
+#else
     [userBWrapper initializeWithApps:m_serverUrl
                         defaultAppId:m_appId
                            secretMap:secretMap
                           appVersion:m_version
                          companyName:@""
                              appName:@""];
+#endif
 
     [userAClient enableLogging:TRUE];
 

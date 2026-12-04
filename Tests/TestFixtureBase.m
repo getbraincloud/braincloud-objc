@@ -7,6 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <TargetConditionals.h>
 #import "TestFixtureBase.h"
 #import "TestUser.h"
 #import "AuthenticationTypeObjc.hh"
@@ -290,6 +291,14 @@ long createFile(const char * in_path, int64_t in_size)
     m_version = bcversion;
     m_peerName = peerName;
     m_client = [m_bcWrapper getBCClient];
+#if TARGET_OS_IOS || TARGET_OS_OSX
+    BOOL initialized = [m_bcWrapper initialize];
+    XCTAssertTrue(initialized, @"The iOS test config and tuning must load.");
+    if (!initialized)
+    {
+        return;
+    }
+#else
     NSDictionary* secretMap = @{
         m_appId      : m_secret, 
         m_childAppId : m_childSecret,
@@ -300,6 +309,7 @@ long createFile(const char * in_path, int64_t in_size)
                       appVersion:m_version
 						companyName:@""
 							appName:@""];
+#endif
     [m_client enableLogging:TRUE];
     [self createUsers];
 

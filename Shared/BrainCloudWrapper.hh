@@ -56,6 +56,13 @@
 - (BrainCloudClient *) getBCClient;
 
 /**
+ * Initializes the client using braincloud.cfg and the app's compiled tuning.
+ *
+ * @return YES if initialization succeeds, or NO if the config cannot be loaded.
+ */
+- (BOOL)initialize;
+
+/**
  * Method initializes the BrainCloudClient.
  *
  * @param serverUrl The url to the brainCloud server

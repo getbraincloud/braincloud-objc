@@ -65,36 +65,34 @@ It is recommended to use the wrapper by default.
 ![wrapper](/Screenshots/bc-wrapper.png?raw=true)
 
 ## How do I initialize brainCloud?
-If using the wrapper use the following code.
-```objective_c
-_bc = [[BrainCloudWrapper alloc] init]; // optionally pass in a _wrapperName
-[_bc initialize: @"https://api.braincloudservers.com/dispatcherv2"
-      secretKey:_secret
-          appId:_appId
-        version:_version
-     companyName:_company
-         appName:_appName];
+
+To configure an app for iOS, macOS, tvOS, visionOS, or watchOS, run the brainCloud setup
+tool on your Mac from the app's project directory after installing the pod:
+
+```sh
+Pods/BrainCloud/tools/setup/mac/braincloud_setup .
 ```
-Your _appId, _secret, is set on the brainCloud dashboard. Under Design | Core App Info > Application IDs
 
-![wrapper](/Screenshots/bc-ids.png?raw=true)
+Sign in, select your team and app, and select any child apps the app uses. Setup generates
+`braincloud.cfg` and its matching `braincloud_tuning.c`. Add the config to your app target's
+**Copy Bundle Resources** and the tuning file to **Compile Sources**. Keep the generated pair
+out of public source control.
 
-_wrapperName prefixes saved operations that the wrapper will make. Use a _wrapperName if you plan on having multiple instances of brainCloud running.
+```objective-c
+BrainCloudWrapper *wrapper = [[BrainCloudWrapper alloc] init];
+if (![wrapper initialize]) {
+    // Check the setup diagnostic in the log before making brainCloud requests.
+    return;
+}
+```
 
+The wrapper looks for `braincloud.cfg` in the main bundle, then the working directory, and
+then beside the executable. For a macOS command-line target, compile the tuning source into the
+executable and place the config in the working directory or beside that executable.
 
-----------------
-
-#### Newly upgraded?
-If your app is already live, you should **NOT** specify the _wrapperName - otherwise the library will look in the wrong location for your user's stored anonymousID and profileID information. Only add a name if you intend to alter the save data.
-
----------------
-
-
-_companyName and _appName are also used in determining the fileName. ex. bitHeads.exampleApp, or mainWrapper.bitHeads.exampleApp
-
-_appVersion is the current version of our app. Having an _appVersion less than your minimum app version on brainCloud will prevent the user from accessing the service until they update their app to the lastest version you have provided them.
-
-![wrapper](/Screenshots/bc-minVersions.png?raw=true)
+Leave the optional wrapper name empty when upgrading a live app unless you intend to change
+the prefix used for saved anonymous and profile IDs. Use distinct wrapper names when multiple
+instances need separate saved identities.
 
 ## How do I keep the brainCloud SDK updating?
 In your project's update loop, you're going to want to update brainCloud client so it can check for responses.

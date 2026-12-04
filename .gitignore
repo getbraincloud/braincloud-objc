@@ -26,5 +26,7 @@ Pods/
 Podfile.lock
 
 ids.txt
+/Tests/braincloud.cfg
+/Tests/braincloud_tuning.c
 *.swp
 build/
