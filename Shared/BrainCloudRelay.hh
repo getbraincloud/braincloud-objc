@@ -22,7 +22,9 @@ typedef NS_ENUM(NSUInteger, BCRelayConnectionType)
     BC_CONNECTION_TYPE_UDP = 0, /* User Datagram Protocol */
     BC_CONNECTION_TYPE_TCP = 1, /* Transmission Control Protocol */
     BC_CONNECTION_TYPE_WS  = 2, /* WebSocket */
-    BC_CONNECTION_TYPE_WSS = 3  /* WebSocket Secure */
+    BC_CONNECTION_TYPE_WSS = 3, /* WebSocket Secure */
+    BC_CONNECTION_TYPE_DIRECT = 4, /* Peer-to-peer UDP */
+    BC_CONNECTION_TYPE_INVALID = NSUIntegerMax /* No active connection */
 };
 
 @class BrainCloudClient;
@@ -52,6 +54,40 @@ typedef NS_ENUM(NSUInteger, BCRelayConnectionType)
  connectSuccess:(BCRelayConnectSuccessCompletionBlock)connectSuccess
  connectFailure:(BCRelayConnectFailureCompletionBlock)connectFailure
        cbObject:(BCCallbackObject)cbObject;
+
+/**
+ * Connects using a complete ROOM_READY event or its data object.
+ * Direct rooms use peer-to-peer UDP. Hosted rooms use the preferred relay transport.
+ */
+-(void) connectFromRoomReady:(BCRelayConnectionType)preferredType
+                     useSsl:(BOOL)useSsl
+              roomReadyJson:(NSString*)roomReadyJson
+             connectSuccess:(BCRelayConnectSuccessCompletionBlock)connectSuccess
+             connectFailure:(BCRelayConnectFailureCompletionBlock)connectFailure
+                   cbObject:(BCCallbackObject)cbObject;
+
+/**
+ * Attempts to resume the current Direct match while its seat is still held.
+ */
+-(BOOL) resumeDirect;
+
+/**
+ * Direct Connect defaults off. Opting in can share this player's addresses with lobby peers during pairing.
+ */
+-(void) enableDirectConnect:(BOOL)enable;
+-(BOOL) isDirectConnectEnabled;
+
+/**
+ * Include LAN candidates. Defaults off on iOS and on elsewhere.
+ */
+-(void) setDirectConnectLocalAddresses:(BOOL)include;
+-(BOOL) getDirectConnectLocalAddresses;
+
+/**
+ * Send address-free DIRECT_STATUS diagnostics to the system callback. Disabled by default.
+ */
+-(void) enableDirectStatus:(BOOL)enable;
+-(BOOL) isDirectStatusEnabled;
 
 /**
  * Disconnects from the relay server
@@ -194,6 +230,8 @@ typedef NS_ENUM(NSUInteger, BCRelayConnectionType)
 
 @property(readonly) int ping;
 @property(readonly) BOOL isConnected;
+@property(readonly) BOOL isDirect;
+@property(readonly) BCRelayConnectionType connectionType;
 @property(readonly) NSString* ownerProfileId;
 @property(readonly) NSString* ownerCxId;
 

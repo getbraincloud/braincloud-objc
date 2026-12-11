@@ -9,13 +9,20 @@ inhibit_all_warnings!
 source 'https://github.com/CocoaPods/Specs.git'
 
 def shared_pods
-  if ENV['CPPSOURCE'].to_s.empty?
-        pod 'BrainCloudCpp'
-        pod 'BrainCloudJsonCpp'
-    else
-        pod 'BrainCloudCpp', :path => ENV['CPPSOURCE'] 
-        pod 'BrainCloudJsonCpp', :path => ENV['JSONSOURCE'] 
-        pod 'BrainCloudSocketRocket', :podspec => File.join(ENV['CPPSOURCE'], 'BrainCloudSocketRocket.podspec') unless current_target_definition.platform.name == :watchos
+  cpp_source = ENV['CPPSOURCE'].to_s
+  socket_rocket = current_target_definition.platform.name != :watchos
+
+  # The Swift encryption subspec needs module maps for its C++ and Objective-C dependencies.
+  if cpp_source.empty?
+    pod 'BrainCloudCpp/DirectConnectEncryption'
+    pod 'BrainCloudJsonCpp', :modular_headers => true
+    pod 'BrainCloudSocketRocket', :modular_headers => true if socket_rocket
+  else
+    pod 'BrainCloudCpp/DirectConnectEncryption', :path => cpp_source
+    pod 'BrainCloudJsonCpp', :path => ENV['JSONSOURCE'], :modular_headers => true
+    if socket_rocket
+      pod 'BrainCloudSocketRocket', :podspec => File.join(cpp_source, 'BrainCloudSocketRocket.podspec'), :modular_headers => true
+    end
   end
 end
 

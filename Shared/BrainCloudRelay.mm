@@ -58,6 +58,66 @@
                                         &_connectCallback);
 }
 
+-(void) connectFromRoomReady:(BCRelayConnectionType)preferredType
+                     useSsl:(BOOL)useSsl
+              roomReadyJson:(NSString*)roomReadyJson
+             connectSuccess:(BCRelayConnectSuccessCompletionBlock)connectSuccess
+             connectFailure:(BCRelayConnectFailureCompletionBlock)connectFailure
+                   cbObject:(BCCallbackObject)cbObject
+{
+    _connectCallback.setCompletionBlocks(connectSuccess, connectFailure, cbObject);
+    const char* json = [roomReadyJson UTF8String];
+    _client->getRelayService()->connectFromRoomReady(static_cast<BrainCloud::eRelayConnectionType>(preferredType),
+                                                    useSsl,
+                                                    json ? json : "",
+                                                    &_connectCallback);
+}
+
+-(BOOL) resumeDirect
+{
+    return _client->getRelayService()->resumeDirect();
+}
+
+-(void) enableDirectConnect:(BOOL)enable
+{
+    _client->getRelayService()->enableDirectConnect(enable);
+}
+
+-(BOOL) isDirectConnectEnabled
+{
+    return _client->getRelayService()->isDirectConnectEnabled();
+}
+
+-(void) setDirectConnectLocalAddresses:(BOOL)include
+{
+    _client->getRelayService()->setDirectConnectLocalAddresses(include);
+}
+
+-(BOOL) getDirectConnectLocalAddresses
+{
+    return _client->getRelayService()->getDirectConnectLocalAddresses();
+}
+
+-(void) enableDirectStatus:(BOOL)enable
+{
+    _client->getRelayService()->enableDirectStatus(enable);
+}
+
+-(BOOL) isDirectStatusEnabled
+{
+    return _client->getRelayService()->isDirectStatusEnabled();
+}
+
+-(BOOL) isDirect
+{
+    return _client->getRelayService()->isDirect();
+}
+
+-(BCRelayConnectionType) connectionType
+{
+    return static_cast<BCRelayConnectionType>(_client->getRelayService()->getConnectionType());
+}
+
 -(void) disconnect
 {
     _client->getRelayService()->disconnect();
